@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - DroneTrack{% endblock %}
+
+{% block content %}
+<div class="animate-fade-in">
+    <!-- ==============================================
+         SECTION 1: HERO (Clone Skyfront)
+         ============================================== -->
+    <div class="hero-title-container">
+        <h1 class="hero-line-1">VOTRE GESTION DE FLOTTE</h1>
+        <h1 class="hero-line-2">HYBRIDE & MULTIROTOR</h1>
+    </div>
+
+    <div class="hero-graphic-section">
+        <!-- Sun Background Shape -->
+        <div class="yellow-sun-bg">
+            <div class="sun-ring-1"></div>
+            <div class="sun-core"></div>
+        </div>
+
+        <!-- Watch Video Button (Left) -->
+        <a href="{% url 'mission:ajouter_mission' %}" class="watch-video-btn">
+            <div class="play-circle"><i class="bi bi-play-fill"></i></div>
+            Planifier mission
+        </a>
+
+        <!-- Drone Image -->
+        <!-- Image d'un drone industriel multirotor haut de gamme -->
+        <img src="https://images.unsplash.com/photo-1517404215738-15263e9f9178?auto=format&fit=crop&q=80&w=1200&h=450" alt="Drone Industriel Multirotor" class="hero-drone-img" style="box-shadow: 0 30px 60px rgba(0,0,0,0.3); border-radius: 24px;">
+
+        <!-- Positive Reviews Card (Right) -->
+        <div class="positive-reviews-card">
+            <div class="reviews-number">{{ total_drones }}</div>
+            <div style="font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 0.5rem;">DRONES ACTIFS</div>
+            <p class="text-muted" style="font-size: 0.75rem; line-height: 1.4; margin-bottom: 0;">
+                Supervision en temps réel de votre flotte et de l'usure de vos batteries.
+            </p>
+            <a href="{% url 'liste_drones' %}" class="d-block mt-3 text-dark text-decoration-none" style="font-size: 0.75rem; font-weight: 600;">
+                <i class="bi bi-eye"></i> See more
+            </a>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         SECTION 2: OUR TECHNOLOGY (STATS)
+         ============================================== -->
+    <div class="container mb-5 pb-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="section-dot-title">VOS STATISTIQUES</div>
+            </div>
+            <div class="col-md-8">
+                <h2 class="section-main-title">Aperçu en temps réel<br>de l'état du parc</h2>
+                <p class="section-desc">Le secret de la longévité de vos équipements réside dans un suivi rigoureux. Nous analysons les cycles de batterie et les besoins de maintenance pour vous garantir une autonomie extrême.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Yellow Highlighted Box -->
+            <div class="col-md-3">
+                <div class="stat-box yellow-bg">
+                    <i class="bi bi-airplane-fill stat-icon"></i>
+                    <div class="stat-value">{{ total_drones }}</div>
+                    <p class="stat-label">Aéronefs en inventaire</p>
+                </div>
+            </div>
+            
+            <!-- Standard Boxes -->
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <i class="bi bi-broadcast stat-icon"></i>
+                    <div class="stat-value">{{ drones_vol }}<span>/actuels</span></div>
+                    <p class="stat-label">Opérations en cours</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <i class="bi bi-battery-half stat-icon"></i>
+                    <div class="stat-value"><{{ drones_batterie_faible }}<span>/alertes</span></div>
+                    <p class="stat-label">Usure et santé batterie</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <i class="bi bi-tools stat-icon"></i>
+                    <div class="stat-value">{{ alertes_maintenance }}<span>/retards</span></div>
+                    <p class="stat-label">Besoin de maintenance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         SECTION 3: PERIMETER (MISSIONS & SPLIT VISUAL)
+         ============================================== -->
+    <div class="mt-5 pt-5">
+        <div class="container mb-4">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="section-dot-title" style="color: var(--text-main);">DERNIERS VOLS UAV</div>
+                </div>
+                <div class="col-md-9">
+                    <h2 class="section-main-title" style="max-width: 800px;">Pour transporter de lourdes charges sur de longues distances</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Split Background Visual -->
+        <div class="split-visual-container">
+            <!-- The split background (Dirt left, Green right) -->
+            <div class="split-bg">
+                <div class="bg-left"></div>
+                <div class="bg-right"></div>
+            </div>
+            
+            <!-- The transparent drone image straddling the line -->
+            <img src="{% static 'images/drone-generated.png' %}" alt="Heavy lift drone" class="split-drone-img">
+
+            <!-- The floating pills overlay -->
+            <div class="floating-pills-container">
+                <div class="d-flex justify-content-center gap-3 mb-3">
+                    <div class="split-pill yellow-pill">
+                        <i class="bi bi-clock-history fs-3"></i>
+                        <div>
+                            <strong>Registre des vols</strong> à jour.<br>Suivi précis des pilotes.
+                        </div>
+                    </div>
+                    <div class="split-pill white-pill shadow-sm">
+                        <i class="bi bi-shield-check fs-3"></i>
+                        <div>
+                            <strong>Conforme</strong> à la réglementation<br>et aux standards de sécurité.
+                        </div>
+                    </div>
+                    <div class="split-pill yellow-pill">
+                        <i class="bi bi-battery-half fs-3"></i>
+                        <div>
+                            <strong>Autonomie max</strong> garantie par<br>notre algorithme de suivi.
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center gap-3">
+                    <div class="split-pill yellow-pill">
+                        <i class="bi bi-check2-circle fs-3"></i>
+                        <div>
+                            Fiabilité des données.<br><strong>100% synchronisé.</strong>
+                        </div>
+                    </div>
+                    <div class="split-pill white-pill shadow-sm">
+                        <i class="bi bi-journal-text fs-3"></i>
+                        <div>
+                            Rapports de missions détaillés<br>pour chaque intervention.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Missions Table Section -->
+        <div class="container" style="margin-top: 8rem;">
+            <div class="mission-table-wrapper">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">Registre des opérations récentes</h4>
+                    <a href="{% url 'mission:liste_missions' %}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Voir l'historique complet</a>
+                </div>
+                <table class="table table-hover table-borderless align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">DRONE</th>
+                            <th>PILOTE</th>
+                            <th>DATE</th>
+                            <th>DURÉE / AUTONOMIE</th>
+                            <th>BUT DE LA MISSION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mission in missions_recentes %}
+                        <tr>
+                            <td class="ps-3 fw-bold">{{ mission.drone.nom }}</td>
+                            <td>{{ mission.pilote }}</td>
+                            <td>{{ mission.date_mission|date:"d M Y" }}</td>
+                            <td>{{ mission.duree_vol_min }} min</td>
+                            <td class="text-muted small">{{ mission.but_mission|truncatechars:50|default:"Non spécifié" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center py-5">Aucune mission enregistrée.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

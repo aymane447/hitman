@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Missions - DroneTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate-fade-in">
+    <!-- Header Actions -->
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-0" style="color: #1a2a6c; font-family: 'Outfit', sans-serif;">Registre des Missions</h2>
+            <p class="text-muted">Historique complet des opérations de vol UAV</p>
+        </div>
+        <div class="col-md-6 d-flex justify-content-md-end gap-3 mt-3 mt-md-0">
+            <form method="GET" class="d-flex gap-2">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0" style="border-radius: 12px 0 0 12px;"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="q" class="form-control border-start-0" placeholder="Pilote ou but..." value="{{ request.GET.q }}" style="border-radius: 0 12px 12px 0;">
+                </div>
+                <button type="submit" class="btn btn-primary px-4" style="border-radius: 12px; background: #1a2a6c; border: none;">Filtrer</button>
+            </form>
+            <a href="{% url 'mission:ajouter_mission' %}" class="btn btn-yellow px-4 d-flex align-items-center" style="border-radius: 12px; background: #fdbb2d; border: none; color: #1a2a6c; font-weight: 600;">
+                <i class="bi bi-plus-lg me-2"></i> Nouvelle Mission
+            </a>
+        </div>
+    </div>
+
+    <!-- Missions Table -->
+    <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px);">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead style="background: #f8fafc;">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted fw-bold small" style="letter-spacing: 0.05em;">DATE</th>
+                        <th class="py-3 text-muted fw-bold small" style="letter-spacing: 0.05em;">DRONE</th>
+                        <th class="py-3 text-muted fw-bold small" style="letter-spacing: 0.05em;">PILOTE</th>
+                        <th class="py-3 text-muted fw-bold small" style="letter-spacing: 0.05em;">DURÉE</th>
+                        <th class="py-3 text-muted fw-bold small" style="letter-spacing: 0.05em;">BUT DE LA MISSION</th>
+                        <th class="py-3 text-muted fw-bold small pe-4" style="letter-spacing: 0.05em; text-align: right;">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mission in missions %}
+                    <tr style="transition: all 0.2s;">
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="date-badge me-3" style="width: 45px; height: 45px; background: #e0e7ff; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #4338ca;">
+                                    <span class="fw-bold" style="font-size: 1rem; line-height: 1;">{{ mission.date_mission|date:"d" }}</span>
+                                    <span class="text-uppercase" style="font-size: 0.6rem;">{{ mission.date_mission|date:"M" }}</span>
+                                </div>
+                                <span class="fw-medium text-dark">{{ mission.date_mission|date:"Y" }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-2" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-fan text-primary"></i>
+                                </div>
+                                <span class="fw-bold">{{ mission.drone.nom }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-normal">
+                                <i class="bi bi-person me-1"></i> {{ mission.pilote }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center text-muted">
+                                <i class="bi bi-clock me-2"></i> {{ mission.duree_vol_min }} min
+                            </div>
+                        </td>
+                        <td>
+                            <p class="mb-0 text-muted small" style="max-width: 300px; line-height: 1.4;">
+                                {{ mission.but_mission|truncatechars:100|default:"Aucun détail spécifié." }}
+                            </p>
+                        </td>
+                        <td class="pe-4 text-end">
+                            <div class="dropdown">
+                                <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end border-0 shadow" style="border-radius: 12px;">
+                                    <li><a class="dropdown-item py-2" href="{% url 'mission:modifier_mission' mission.id %}"><i class="bi bi-pencil me-2 text-primary"></i> Modifier</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form action="{% url 'mission:supprimer_mission' mission.id %}" method="POST" onsubmit="return confirm('Supprimer cette mission ?')">
+                                            {% csrf_token %}
+                                            <button type="submit" class="dropdown-item py-2 text-danger"><i class="bi bi-trash me-2"></i> Supprimer</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <div class="py-5">
+                                <i class="bi bi-clipboard-x fs-1 text-muted opacity-25"></i>
+                                <p class="text-muted mt-3">Aucun enregistrement de vol trouvé.</p>
+                                <a href="{% url 'mission:ajouter_mission' %}" class="btn btn-outline-primary btn-sm mt-2 rounded-pill">Ajouter une première mission</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table tbody tr:hover {
+        background-color: #f8fafc !important;
+        transform: scale(1.002);
+    }
+    .btn-yellow:hover {
+        background: #fdb100 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(253, 187, 45, 0.3);
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 42, 108, 0.3);
+    }
+    .input-group:focus-within {
+        box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+        border-radius: 12px;
+    }
+    .input-group:focus-within input {
+        border-color: #1a2a6c;
+    }
+</style>
+{% endblock %}
+

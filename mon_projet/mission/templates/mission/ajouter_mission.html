@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle Mission - DroneTrack{% endblock %}
+{% block header %}Planifier une Mission{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-lg-6">
+        <div class="glass-card p-5">
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="mb-4">
+                    <label class="form-label text-muted small fw-bold">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ field.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="d-flex gap-3 mt-5">
+                    <button type="submit" class="btn btn-primary flex-grow-1 py-3 fw-bold">
+                        <i class="bi bi-rocket-fill me-2"></i> Lancer la mission
+                    </button>
+                    <a href="{% url 'mission:liste_missions' %}" class="btn btn-outline-light px-4 py-3">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
